@@ -1,0 +1,23 @@
+[Unit]
+Description=Training log writer service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/env python3 /opt/train-logs/scripts/log_writer.py
+WorkingDirectory=/opt/train-logs
+
+# Send stdout and stderr to the journal so they are visible with journalctl.
+StandardOutput=journal
+StandardError=journal
+
+# Restart the service if it exits with a non-zero code.
+Restart=on-failure
+RestartSec=5
+
+# Simple environment for training.
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
+
